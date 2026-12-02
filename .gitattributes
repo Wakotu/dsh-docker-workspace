@@ -1,0 +1,10 @@
+# Keep one line-ending convention in the repository and in every working tree.
+# Without this, a Windows checkout (core.autocrlf=true) rewrites the whole tree to
+# CRLF and makes every later commit noisy.
+* text=auto eol=lf
+
+# Bytes that must never be touched: images and the plugin icon.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary

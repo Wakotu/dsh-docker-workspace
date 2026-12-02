@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Docker workspaces">
+  <defs>
+    <linearGradient id="dwSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2496ED"/>
+      <stop offset="1" stop-color="#1467B3"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#dwSea)"/>
+  <!-- container stack -->
+  <g fill="#FFFFFF">
+    <rect x="15" y="24" width="9" height="8" rx="1.6"/>
+    <rect x="26" y="24" width="9" height="8" rx="1.6"/>
+    <rect x="37" y="24" width="9" height="8" rx="1.6"/>
+    <rect x="26" y="14.5" width="9" height="8" rx="1.6"/>
+  </g>
+  <!-- folder tab: the workspace being mounted over the stack -->
+  <g>
+    <path d="M14 38.5h11.6l2.6 3.4h9.2a4 4 0 0 1 4 4v6.3a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V42.5a4 4 0 0 1 4-4z" fill="#FFFFFF" fill-opacity="0.94"/>
+    <path d="M17 43h30" stroke="#1467B3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+    <path d="M17 47.5h20" stroke="#1467B3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.35"/>
+  </g>
+</svg>

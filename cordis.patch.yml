@@ -1,0 +1,6 @@
+# dsh-docker-workspace bundle patch: inserts the host row into the profile's
+# plugin roster. The browser half rides the package's `dsh.client` manifest,
+# so the same row serves the panel, the agent tools and the loopback route.
+- insert:
+    - id: dsh-docker-workspace
+      name: 'dsh-docker-workspace'

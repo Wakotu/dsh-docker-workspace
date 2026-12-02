@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Docker workspaces",
+    "description": "Attach a folder inside a container as a Docker workspace, on a local or remote (ssh://) Docker context. Open the Docker workspaces panel from its Docker icon in the sidebar, then Add workspace and pick a context, a container and a folder. The panel lists the folder as a file tree, previews text and images, and downloads files. The agent gets dw_contexts, dw_containers, dw_workspaces, dw_ls, dw_read, dw_write and dw_exec, so it reads, writes and runs commands inside the container. Files stay in the container: the plugin never copies your tree to disk, and the harness workspace it also registers is an empty anchor directory. Removing a workspace deletes that record, its anchor and the harness project entry, never container files. Everything is driven by the docker CLI, so the selected context's credentials and the plugin's own loopback route are the only paths to the daemon; disabling the plugin hides the panel and its tools.",
+    "detail": "docs/DETAIL.md"
+  }
+}

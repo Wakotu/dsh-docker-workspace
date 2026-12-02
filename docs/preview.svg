@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A remote Docker host container feeding a file tree and a code preview">
+  <rect width="640" height="300" fill="#0F1720"/>
+  <rect x="0" y="0" width="640" height="300" fill="url(#dwGlow)" opacity="0.5"/>
+  <defs>
+    <linearGradient id="dwGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2496ED" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2496ED" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dwCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2733"/>
+      <stop offset="1" stop-color="#141D27"/>
+    </linearGradient>
+  </defs>
+
+  <!-- remote host -->
+  <rect x="32" y="86" width="150" height="128" rx="12" fill="url(#dwCard)" stroke="#2A3A4B"/>
+  <rect x="48" y="102" width="22" height="16" rx="3" fill="#2496ED" opacity="0.85"/>
+  <rect x="74" y="102" width="22" height="16" rx="3" fill="#2496ED" opacity="0.85"/>
+  <rect x="100" y="102" width="22" height="16" rx="3" fill="#2496ED" opacity="0.85"/>
+  <rect x="74" y="80" width="22" height="16" rx="3" fill="#2496ED" opacity="0.5"/>
+  <rect x="48" y="132" width="118" height="7" rx="3.5" fill="#2A3A4B"/>
+  <rect x="48" y="148" width="88" height="7" rx="3.5" fill="#2A3A4B"/>
+  <rect x="48" y="164" width="104" height="7" rx="3.5" fill="#2A3A4B"/>
+  <circle cx="160" cy="196" r="5" fill="#3FBF7F"/>
+  <circle cx="98" cy="196" r="34" fill="none" stroke="#2496ED" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- link: ssh context -->
+  <path d="M186 150h56" stroke="#2496ED" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M240 144l8 6-8 6" fill="none" stroke="#2496ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- file tree -->
+  <rect x="258" y="60" width="152" height="180" rx="12" fill="url(#dwCard)" stroke="#2A3A4B"/>
+  <rect x="274" y="78" width="10" height="10" rx="2" fill="#6E8AA6"/>
+  <rect x="292" y="78" width="72" height="8" rx="4" fill="#3A4C5F"/>
+  <rect x="286" y="102" width="9" height="9" rx="2" fill="#6E8AA6"/>
+  <rect x="303" y="101" width="60" height="8" rx="4" fill="#3A4C5F"/>
+  <rect x="300" y="124" width="9" height="9" rx="2" fill="#2496ED"/>
+  <rect x="317" y="123" width="48" height="8" rx="4" fill="#2496ED" opacity="0.6"/>
+  <rect x="300" y="146" width="9" height="9" rx="2" fill="#6E8AA6"/>
+  <rect x="317" y="145" width="64" height="8" rx="4" fill="#3A4C5F"/>
+  <rect x="300" y="168" width="9" height="9" rx="2" fill="#6E8AA6"/>
+  <rect x="317" y="167" width="40" height="8" rx="4" fill="#3A4C5F"/>
+  <rect x="286" y="190" width="9" height="9" rx="2" fill="#6E8AA6"/>
+  <rect x="303" y="189" width="54" height="8" rx="4" fill="#3A4C5F"/>
+  <rect x="286" y="212" width="9" height="9" rx="2" fill="#6E8AA6"/>
+  <rect x="303" y="211" width="30" height="8" rx="4" fill="#3A4C5F"/>
+
+  <!-- preview pane -->
+  <rect x="428" y="60" width="180" height="180" rx="12" fill="url(#dwCard)" stroke="#2A3A4B"/>
+  <rect x="444" y="76" width="64" height="8" rx="4" fill="#8FB3D9"/>
+  <rect x="444" y="94" width="148" height="0.8" fill="#2A3A4B"/>
+  <rect x="444" y="108" width="34" height="7" rx="3.5" fill="#3FBF7F" opacity="0.75"/>
+  <rect x="484" y="108" width="86" height="7" rx="3.5" fill="#3A4C5F"/>
+  <rect x="444" y="126" width="20" height="7" rx="3.5" fill="#6E8AA6"/>
+  <rect x="470" y="126" width="96" height="7" rx="3.5" fill="#3A4C5F"/>
+  <rect x="462" y="144" width="110" height="7" rx="3.5" fill="#3A4C5F"/>
+  <rect x="462" y="162" width="72" height="7" rx="3.5" fill="#2496ED" opacity="0.55"/>
+  <rect x="444" y="180" width="28" height="7" rx="3.5" fill="#3A4C5F"/>
+  <rect x="478" y="180" width="94" height="7" rx="3.5" fill="#3A4C5F"/>
+  <rect x="444" y="206" width="60" height="20" rx="6" fill="#2496ED" opacity="0.22" stroke="#2496ED" stroke-opacity="0.6"/>
+  <path d="M458 216v-6m0 6h6m-6 0l7-7" stroke="#5FB6F5" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

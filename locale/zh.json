@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Docker 工作区",
+    "description": "把容器内的文件夹添加为 Docker 工作区，支持本地 context 和 ssh:// 远程 context。点击侧边栏的 Docker 图标打开「Docker 工作区」面板，选择「添加工作区」，再依次选定 context、容器和容器内文件夹。面板把该文件夹显示为文件树，可预览文本与图片，并可下载文件。Agent 侧提供 dw_contexts、dw_containers、dw_workspaces、dw_ls、dw_read、dw_write、dw_exec，因此可以在容器内读写文件、执行命令。文件始终留在容器里：插件不会把你的目录树复制到本地磁盘，同时在 Harness 里注册的工作区只是一个空锚点目录。移除工作区会删除该记录、锚点目录以及对应的项目条目，不会删除容器内的文件。所有操作都经由 docker CLI，插件自己注册的「仅本机可访问」路由是唯一的对外通道；禁用插件后该面板与这些工具都会消失。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

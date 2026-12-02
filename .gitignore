@@ -1,0 +1,10 @@
+# Local development helpers, not part of the published plugin.
+.tools/
+.reference/
+node_modules/
+*.log
+
+# `.dsh/` is deliberately TRACKED: it carries this project's own skills
+# (`.dsh/skills/reference-first-plugin-research`), which are maintainer
+# instructions and belong in version control with the code. Do not add it here,
+# and do not add it to the package `files` array — it must not ship to users.
