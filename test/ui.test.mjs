@@ -370,6 +370,7 @@ test('the footer add action is the entry and opens the dialog', async () => {
     await tick()
   })
   assert.ok(overlayView.container.querySelector('[role="dialog"]') !== null, 'the entry opens the add dialog')
+  assert.deepEqual(harness.panels, [], 'the entry must not switch the main panel to the workspaces page')
   await view.unmount()
   await overlayView.unmount()
 })
