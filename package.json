@@ -3,6 +3,15 @@
   "version": "0.6.1",
   "description": "Docker remote workspaces for DeepSeek Harness: attach to a container on any Docker context (local socket or remote over SSH), add a container folder as a workspace, and browse, preview and download its files from the Web GUI while the agent reads, writes and runs commands inside the container.",
   "license": "MIT",
+  "author": "Wakotu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wakotu/dsh-docker-workspace.git"
+  },
+  "homepage": "https://github.com/Wakotu/dsh-docker-workspace#readme",
+  "bugs": {
+    "url": "https://github.com/Wakotu/dsh-docker-workspace/issues"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {
