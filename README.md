@@ -13,18 +13,18 @@ for exactly what is and is not there.
 
 ## What you get
 
-- **Container files in the host's own Files control** — the plugin takes the host's
-  `files` tab kind over (the registry supports *"an extension may register a kind a
-  builtin already holds and takes it over"*). The **Files** tab a user already opens
-  therefore lists the container, not the anchor. A session that is not a Docker
-  workspace falls back to the host's own data path inside the same body, so local
-  browsing is unchanged.
+- **Docker workspace files** — a Start-panel card (a `guide` entry on the tab type,
+  the same mechanism the reference plugin uses) opens a right-sidebar tab that lists
+  the container tree of the workspace the session runs in. The tab's chip carries the
+  same name, so it can be reopened from the tab strip after its first open.
 - **File previews open as their own tab** — clicking a file opens a
-  `dsh-resource://file/...` tab beside the tree, rendered full width with a Download
-  button. The plugin claims only addresses whose session is a Docker workspace, so
-  local files keep the host's own preview.
-- **One sidebar entry** — an **Add Docker workspace…** action in the sidebar foot
-  opens the picker; created workspaces appear in the normal **Workspaces** list.- **Container folders as workspaces** — adding one also registers a harness
+  `dsh-resource://docker-workspace/…` tab beside the tree, rendered full width with a
+  Download button. The address scheme is private because the host's `file` protocol
+  has exactly one provider, whose preview reads `ctx.fs`.
+- **One sidebar entry for adding** — an **Add Docker workspace…** action in the
+  sidebar foot opens the picker; created workspaces appear in the normal
+  **Workspaces** list.
+- **Container folders as workspaces** — adding one also registers a harness
   workspace, so a session can be started in it and the project list groups it.
 - **Agent tools** — `dw_contexts`, `dw_containers`, `dw_workspaces`, `dw_ls`,
   `dw_read`, `dw_write`, `dw_exec`. Every call runs inside the container.
@@ -55,9 +55,9 @@ the page afterwards; the panel and tools appear with the plugin.
    centered dialog: choose a context, a container and a folder such as
    `/workspace`. **Include stopped containers** widens the container list.
 2. The workspace joins the normal **Workspaces** list, so a session can start in
-   it. Opening that workspace's **Docker files** tab (the Docker button in the
-   session header) shows the real container files.
-3. Select a file to preview it, or use **Download**.
+   it. In that session, open the **Docker workspace files** card on the Start panel
+   to get the container tree.
+3. Select a file to open it in its own preview tab, where **Download** is available.
 4. In a session started in that workspace, ask the agent for anything that needs
    the container — for example *"run the tests in /workspace"* — and it uses
    `dw_exec`.

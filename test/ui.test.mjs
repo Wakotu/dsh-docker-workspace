@@ -272,7 +272,7 @@ test('the explorer tab renders the container tree and carries the host label', a
   const harness = await boot()
   const explorer = harness.tabTypes.find((type) => type.kind === 'docker-workspace/explorer')
   assert.ok(explorer !== undefined, 'the explorer type must be registered')
-  assert.equal(explorer.title(), 'Workspace files', 'the chip reads like the host file browser')
+  assert.equal(explorer.title(), 'Docker workspace files', 'the chip names the plugin, not the host browser')
 
   const body = harness.components.get('sidebar.right.pane.tab#docker-workspace/explorer')
   assert.ok(body !== undefined, 'the explorer body must be registered under its own id')
@@ -339,7 +339,7 @@ test('the Start panel entry is the guide card, not a floating button', async () 
   const explorer = harness.tabTypes.find((type) => type.kind === 'docker-workspace/explorer')
   assert.ok(explorer !== undefined)
   assert.equal(explorer.guide?.length, 1, 'one guide card opens the explorer tab')
-  assert.equal(explorer.guide[0].title(), 'Workspace files')
+  assert.equal(explorer.guide[0].title(), 'Docker workspace files')
   assert.equal(explorer.guide[0].description(), 'Browse the container files in this session workspace')
 
   // No header utility entry exists any more: the only entry points are the card

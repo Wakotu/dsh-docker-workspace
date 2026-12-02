@@ -144,7 +144,7 @@ test('the bundle registers the panel, one add action and the files tab', async (
   assert.equal(tabTypes.length, 2, 'explorer tab + file preview')
   const explorer = tabTypes.find((type) => type.kind === 'docker-workspace/explorer')
   assert.ok(explorer !== undefined, 'the explorer tab type must be registered')
-  assert.equal(explorer.title(), 'Workspace files')
+  assert.equal(explorer.title(), 'Docker workspace files')
   const fileType = tabTypes.find((type) => type.kind === 'docker-workspace/file')
   assert.ok(fileType !== undefined, 'the file preview type must be registered')
   assert.equal(fileType.patterns?.[0], 'dsh-resource://docker-workspace/**')
@@ -163,7 +163,7 @@ test('the bundle registers the panel, one add action and the files tab', async (
   // which is exactly how the reference plugin puts "Workspace files" there.
   assert.equal(explorer.guide?.length, 1, 'the explorer type must contribute a guide entry')
   assert.equal(explorer.guide[0].id, 'docker-workspace/explorer')
-  assert.equal(explorer.guide[0].title(), 'Workspace files')
+  assert.equal(explorer.guide[0].title(), 'Docker workspace files')
   assert.equal(typeof explorer.guide[0].description, 'function')
 
   assert.equal(
