@@ -355,6 +355,73 @@ test('the preview tab re-reads the file from its Refresh control', async () => {
   fileVersion = 1
 })
 
+test('the add entry is mirrored into the Workspaces header beside the shipped control', async () => {
+  const harness = await boot()
+  const action = harness.components.get('sidebar.footer.action#docker-workspace')
+  const overlay = harness.components.get('shell.overlay#docker-add-workspace')
+  assert.ok(action !== undefined && overlay !== undefined)
+  // The dialog lives on the frame-wide overlay, so mounting it makes the click's
+  // effect observable end to end.
+  const overlayView = await mount(overlay)
+
+  // The host's own sidebar markup: a Workspaces section header whose action strip
+  // holds the shipped "add workspace" button. The plugin has no slot there.
+  const sidebar = document.createElement('div')
+  sidebar.innerHTML = `
+    <div class="_sectionHeader_abc">
+      <span>Workspaces</span>
+      <div class="_headerActions_def">
+        <button class="_iconButton_ghi" aria-label="Add workspace"></button>
+      </div>
+    </div>
+    <div class="_browser_xyz"></div>
+    <div class="_footArea_jkl"></div>`
+  document.body.appendChild(sidebar)
+  const strip = sidebar.querySelector('._headerActions_def')
+
+  // The component mounts where the host would put it: the footer area, which is
+  // also the node the discovery walk starts from.
+  const view = await mount(action, {})
+  sidebar.querySelector('._footArea_jkl').appendChild(view.container)
+
+  await act(async () => { await tick(); await tick() })
+  const injected = strip.querySelector('.dw-header-entry')
+  assert.ok(injected !== null, 'the entry must be mounted into the header strip')
+  assert.match(injected.className, /_iconButton_ghi/, 'the shipped class list must be copied')
+  assert.equal(injected.getAttribute('aria-label'), 'Add Docker workspace…')
+
+  // Exactly one entry is on screen: the footer copy hides itself.
+  const footerButton = view.container.querySelector('.dw-footer-action')
+  assert.equal(footerButton.style.display, 'none', 'the footer copy must hide once mirrored')
+
+  await act(async () => {
+    injected.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+    await tick()
+  })
+  assert.ok(overlayView.container.querySelector('[role="dialog"]') !== null, 'the mirrored entry opens the add dialog')
+
+  // React re-renders the strip and drops unknown children; the observer restores it.
+  strip.innerHTML = '<button class="_iconButton_ghi" aria-label="Add workspace"></button>'
+  await act(async () => { await tick(); await tick() })
+  assert.ok(strip.querySelector('.dw-header-entry') !== null, 'the entry must survive a host re-render')
+
+  await view.unmount()
+  assert.equal(strip.querySelector('.dw-header-entry'), null, 'unmount must remove the injected node')
+  await overlayView.unmount()
+  sidebar.remove()
+})
+
+test('with no header seat the footer action stays visible', async () => {
+  const harness = await boot()
+  const action = harness.components.get('sidebar.footer.action#docker-workspace')
+  // No host markup at all: the seat is absent, so the footer copy is the entry.
+  const view = await mount(action, { onOpen: () => {} })
+  await act(async () => { await tick() })
+  const footerButton = view.container.querySelector('.dw-footer-action')
+  assert.notEqual(footerButton.style.display, 'none', 'the footer action must remain the entry')
+  await view.unmount()
+})
+
 test('the Start panel entry is the guide card, not a floating button', async () => {
   const harness = await boot()
   const explorer = harness.tabTypes.find((type) => type.kind === 'docker-workspace/explorer')
