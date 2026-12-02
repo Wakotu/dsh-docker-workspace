@@ -158,10 +158,19 @@ test('the bundle registers the panel, one add action and the files tab', async (
     'one body per type',
   )
 
-  const headerButton = registrations.find((entry) => entry.options.name === 'conversation.session.header.utilities')
-  assert.ok(headerButton !== undefined, 'the header button must be registered')
-  assert.equal(headerButton.options.id, 'docker-files')
-  assert.equal(typeof headerButton.component, 'function')
+  // The entry point is a guide entry on the type, not a separate header button:
+  // the Start panel renders one card per guide entry and opens that type as a page,
+  // which is exactly how the reference plugin puts "Workspace files" there.
+  assert.equal(explorer.guide?.length, 1, 'the explorer type must contribute a guide entry')
+  assert.equal(explorer.guide[0].id, 'docker-workspace/explorer')
+  assert.equal(explorer.guide[0].title(), 'Workspace files')
+  assert.equal(typeof explorer.guide[0].description, 'function')
+
+  assert.equal(
+    registrations.some((entry) => entry.options.name === 'conversation.session.header.utilities'),
+    false,
+    'there must be no separate header button',
+  )
 
   assert.equal(locales.length, 1)
   assert.equal(locales[0].namespace, 'docker-workspace')

@@ -334,22 +334,21 @@ test('the file tab claims only container addresses and renders the file', async 
   await explorerView.unmount()
 })
 
-test('the header button opens the explorer tab for the session that owns it', async () => {
+test('the Start panel entry is the guide card, not a floating button', async () => {
   const harness = await boot()
-  const button = harness.components.get('conversation.session.header.utilities#docker-files')
-  assert.ok(button !== undefined)
+  const explorer = harness.tabTypes.find((type) => type.kind === 'docker-workspace/explorer')
+  assert.ok(explorer !== undefined)
+  assert.equal(explorer.guide?.length, 1, 'one guide card opens the explorer tab')
+  assert.equal(explorer.guide[0].title(), 'Workspace files')
+  assert.equal(explorer.guide[0].description(), 'Browse the container files in this session workspace')
 
-  const view = await mount(button, { sessionId: DOCKER_SESSION })
-  // The button auto-opens the explorer once for a Docker session, through the
-  // session-scoped form the reference implementation uses.
-  assert.deepEqual(harness.openedTabsIn, [[DOCKER_SESSION, 'docker-workspace/explorer']])
-
-  await act(async () => {
-    view.container.querySelector('button').dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
-    await tick()
-  })
-  assert.equal(harness.openedTabsIn.length, 2, 'clicking opens it again on request')
-  await view.unmount()
+  // No header utility entry exists any more: the only entry points are the card
+  // and the tab itself.
+  assert.equal(
+    harness.components.has('conversation.session.header.utilities#docker-files'),
+    false,
+    'no floating header button may be registered',
+  )
 })
 
 test('the panel lists workspaces and previews a selected file', async () => {
