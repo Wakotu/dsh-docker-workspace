@@ -21,12 +21,12 @@ for exactly what is and is not there.
   `dsh-resource://docker-workspace/…` tab beside the tree, rendered full width with a
   Download button. The address scheme is private because the host's `file` protocol
   has exactly one provider, whose preview reads `ctx.fs`.
-- **One entry point for adding** — **Add Docker workspace…** joins the Workspaces
-  section header, right beside the shipped add control. The shell offers a plugin only
-  `sidebar.footer.action`, so the header entry is a mirrored DOM node that copies the
-  shipped control's `className` and is kept in place by observers (the same mechanism
-  `dsh-wsl-workspace` uses); when that seat cannot be found, the sidebar-foot action
-  remains the entry. Created workspaces appear in the normal **Workspaces** list.
+- **One entry point for adding** — **Add Docker workspace…** in the sidebar foot
+  opens the picker. The Workspaces section header is host-private markup and a
+  plugin has exactly one action seat (`sidebar.footer.action`); a mirrored DOM node
+  there proved unreliable (it can land in a collapsed section and hide the footer
+  copy without showing anything), so it is not used. Created workspaces appear in
+  the normal **Workspaces** list.
 - **Container folders as workspaces** — adding one also registers a harness
   workspace, so a session can be started in it and the project list groups it.
 - **Agent tools** — `dw_contexts`, `dw_containers`, `dw_workspaces`, `dw_ls`,
@@ -54,8 +54,7 @@ the page afterwards; the panel and tools appear with the plugin.
 
 ## Use
 
-1. Click **Add Docker workspace…** in the Workspaces section header (or the sidebar
-   foot when the header seat is unavailable). The picker opens as a
+1. Click **Add Docker workspace…** in the sidebar foot. The picker opens as a
    centered dialog: choose a context, a container and a folder such as
    `/workspace`. **Include stopped containers** widens the container list.
 2. The workspace joins the normal **Workspaces** list, so a session can start in
