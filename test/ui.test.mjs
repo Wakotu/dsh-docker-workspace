@@ -27,6 +27,7 @@ const DOCKER_WORKSPACE = {
 }
 
 let definition
+let fileVersion = 1
 
 /**
  * Answer one plugin route call from a canned table.
@@ -59,7 +60,7 @@ function respond(method, params) {
     case 'stat':
       return { path: params.path, name: 'file', type: 'file', size: 15, mtime: 0, mode: 0o644 }
     case 'readText':
-      return { path: params.path, text: 'site_name: demo\n', size: 15, mtime: 0, binary: false, truncated: false }
+      return { path: params.path, text: `site_name: demo v${fileVersion}\n`, size: 18, mtime: 0, binary: false, truncated: false }
     case 'contexts':
       return { contexts: [{ name: 'server2', description: '', endpoint: 'ssh://host', current: true, type: 'ssh' }] }
     case 'containers':
@@ -332,6 +333,26 @@ test('the file tab claims only container addresses and renders the file', async 
 
   await view.unmount()
   await explorerView.unmount()
+})
+
+test('the preview tab re-reads the file from its Refresh control', async () => {
+  const harness = await boot()
+  const address = `dsh-resource://docker-workspace/${DOCKER_SESSION}/${encodeURIComponent('/root/notes/fuzz/mkdocs.yml')}`
+  const viewer = harness.components.get('sidebar.right.pane.tab#docker-workspace/file')
+  const view = await mount(viewer, { useTabInfo: () => ({ tab: { contentId: address } }) })
+  assert.match(view.container.textContent, /site_name: demo v1/)
+
+  // The agent rewrites the file; the open tab must be able to pick it up.
+  fileVersion = 2
+  const refresh = [...view.container.querySelectorAll('button')].find((node) => node.textContent.trim() === 'Refresh')
+  assert.ok(refresh !== undefined, 'the preview header must offer Refresh')
+  await act(async () => {
+    refresh.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+    await tick()
+  })
+  assert.match(view.container.textContent, /site_name: demo v2/, 'Refresh must re-read the container file')
+  await view.unmount()
+  fileVersion = 1
 })
 
 test('the Start panel entry is the guide card, not a floating button', async () => {
