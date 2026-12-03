@@ -13,6 +13,12 @@ for exactly what is and is not there.
 
 ## What you get
 
+![Add Docker workspace](assets/screenshot-add-dialog.png)
+
+![Container file tree](assets/screenshot-container-tree.png)
+
+![File preview tab](assets/screenshot-file-preview.png)
+
 - **Docker workspace files** — a Start-panel card (a `guide` entry on the tab type,
   the same mechanism the reference plugin uses) opens a right-sidebar tab that lists
   the container tree of the workspace the session runs in. The tab's chip carries the
